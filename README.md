@@ -19,7 +19,7 @@ Alle Firmen, Adressen, Steuernummern und Beträge sind erfunden. Die IBANs sind 
 | `positiv/p07-xrechnung-cii-mit-anhang.xml` | ja | eingebetteter Lieferschein (CSV) | – |
 | `positiv/p08-zugferd-en16931.pdf` | ja | PDF mit eingebetteter `factur-x.xml`, Profil EN 16931 | – |
 | `negativ/n01-summe-positionen-falsch.xml` | nein | Positionssumme im Kopf 10 € zu hoch | BR-CO-10 |
-| `negativ/n02-steuerbetrag-zahlendreher.xml` | nein | USt 21,24 statt 21,42 | BR-CO-17 |
+| `negativ/n02-steuerbetrag-zahlendreher.xml` | nein | USt 12,42 statt 21,42 | BR-CO-17 |
 | `negativ/n03-bruttobetrag-falsch.xml` | nein | Brutto 1 € zu hoch | BR-CO-15 |
 | `negativ/n04-iban-pruefziffer-falsch.xml` | nein | IBAN mit vertauschten Ziffern | keine EN-Regel, Prüfziffer ISO 13616 |
 | `negativ/n05-ohne-ust-id-und-steuernummer.xml` | nein | Regelsteuersatz ohne USt-IdNr./Steuernummer | BR-S-02 |
@@ -42,7 +42,11 @@ Maschinenlesbar steht das alles in [`korpus.json`](korpus.json).
 ## Wie die Erwartungen geprüft sind
 
 - `npm test` liest jede Datei mit [`xrechnung-reader`](https://github.com/looksgoods/xrechnung-reader) und prüft, dass gültige Dateien keinen Fehler melden und jede fehlerhafte Datei genau den erwarteten Befund auslöst.
-- Die Regelnummern (BR-…) stammen aus EN 16931 und den XRechnung-Geschäftsregeln. **Ein Lauf mit dem offiziellen [KoSIT-Validator](https://github.com/itplr-kosit/validator) steht noch aus.** Bis dahin gelten die Positivbeispiele als plausibel, aber nicht als amtlich validiert.
+- Die Regelnummern (BR-…) stammen aus EN 16931 und den XRechnung-Geschäftsregeln.
+- **Offizielle Prüfung (03.12.2026):** Alle 25 XML-Dateien (bei `p08` die eingebettete `factur-x.xml`) sind mit dem [KoSIT-Validator](https://github.com/itplr-kosit/validator) 1.6.3 und der [XRechnung-Konfiguration](https://github.com/itplr-kosit/validator-configuration-xrechnung) 3.0.2 (2026-08-31) geprüft. Alle 8 gültigen Dateien werden akzeptiert. Jede erwartete BR-Regel wird von KoSIT als Fehler gemeldet, ohne Abweichung. Ergebnis je Datei: `kosit-ergebnis.json`.
+  - Von KoSIT **akzeptiert**, obwohl fehlerhaft: `n04` (nur Warnung BR-DE-19), `n08` (Leitweg-Prüfziffer prüft das Schematron nicht) und `n09` (nur Hinweis BR-DE-TMP-32, die Pflicht kommt aus dem UStG). Genau dafür sind diese Fälle im Korpus.
+  - BR-CO-17 hat im offiziellen Schematron 1 EUR Rundungstoleranz. Deshalb weicht der Steuerbetrag in `n02` um mehr als 1 EUR ab.
+  - Nachprüfen: `java -jar validator-1.6.3-standalone.jar -s <konfig>/scenarios.xml -r <konfig> -o <bericht> positiv/*.xml negativ/*.xml`, dann `python tools/kosit-auswerten.py <bericht> "KoSIT Validator 1.6.3" "XRechnung 3.0.2 2026-08-31"`. Unter Windows ohne Konsole die Standardeingabe umleiten (`< leer.txt`), sonst bricht der Validator mit „Unzulässige Funktion“ ab.
 - `p08-zugferd-en16931.pdf` ist **nicht PDF/A-3-konform**. Die Datei testet die XML-Extraktion, nicht die PDF-Archivtauglichkeit.
 
 ## Neu erzeugen
@@ -66,4 +70,4 @@ Online ansehen lassen sich alle Dateien im [E-Rechnung-Viewer auf looksgoods.de]
 
 ## English summary
 
-Test invoices for German e-invoicing (XRechnung 3.0 in CII and UBL, ZUGFeRD 2 / Factur-X): 8 valid files and 18 deliberately broken ones, each annotated with the EN 16931 / XRechnung business rule it violates (BR-CO-10, BR-CO-15, BR-CO-17, BR-CO-26, BR-S-02, BR-AE-10, BR-DE-15 …) or the German legal requirement. All data is fictitious. Expectations are listed in `korpus.json` and checked with `xrechnung-reader` (`npm test`); a run against the official KoSIT validator is still pending. Data under CC BY 4.0, code under MIT.
+Test invoices for German e-invoicing (XRechnung 3.0 in CII and UBL, ZUGFeRD 2 / Factur-X): 8 valid files and 18 deliberately broken ones, each annotated with the EN 16931 / XRechnung business rule it violates (BR-CO-10, BR-CO-15, BR-CO-17, BR-CO-26, BR-S-02, BR-AE-10, BR-DE-15 …) or the German legal requirement. All data is fictitious. Expectations are listed in `korpus.json` and checked with `xrechnung-reader` (`npm test`); all XML files were checked with the official KoSIT validator 1.6.3 and the XRechnung 3.0.2 configuration (results in `kosit-ergebnis.json`, no deviations). Data under CC BY 4.0, code under MIT.

@@ -1,0 +1,214 @@
+{
+  "validator": "KoSIT Validator 1.6.3",
+  "configuration": "XRechnung 3.0.2 validator configuration 2026-08-31",
+  "files": [
+    {
+      "file": "positiv/p01-xrechnung-cii-rechnung.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "positiv/p02-xrechnung-ubl-rechnung.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "positiv/p03-xrechnung-ubl-gutschrift.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "positiv/p04-xrechnung-cii-nachlass-zuschlag.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "positiv/p05-en16931-cii-reverse-charge.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "positiv/p06-xrechnung-cii-kleinunternehmer.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "positiv/p07-xrechnung-cii-mit-anhang.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "positiv/p08-zugferd-en16931.pdf",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n01-summe-positionen-falsch.xml",
+      "kosit": "reject",
+      "errors": [
+        "BR-CO-10",
+        "BR-CO-13"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n02-steuerbetrag-zahlendreher.xml",
+      "kosit": "reject",
+      "errors": [
+        "BR-CO-17",
+        "BR-S-09"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n03-bruttobetrag-falsch.xml",
+      "kosit": "reject",
+      "errors": [
+        "BR-CO-15"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n04-iban-pruefziffer-falsch.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [
+        "BR-DE-19"
+      ],
+      "information": []
+    },
+    {
+      "file": "negativ/n05-ohne-ust-id-und-steuernummer.xml",
+      "kosit": "reject",
+      "errors": [
+        "BR-DE-16",
+        "BR-S-02"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n06-xrechnung-ohne-leitweg-id.xml",
+      "kosit": "reject",
+      "errors": [
+        "BR-DE-15"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n07-ubl-ohne-leitweg-id.xml",
+      "kosit": "reject",
+      "errors": [
+        "BR-DE-15"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n08-leitweg-id-pruefziffer-falsch.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n09-ohne-lieferdatum.xml",
+      "kosit": "accept",
+      "errors": [],
+      "warnings": [],
+      "information": [
+        "BR-DE-TMP-32"
+      ]
+    },
+    {
+      "file": "negativ/n10-reverse-charge-ohne-befreiungsgrund.xml",
+      "kosit": "reject",
+      "errors": [
+        "BR-AE-10"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n11-ubl-summe-positionen-falsch.xml",
+      "kosit": "reject",
+      "errors": [
+        "BR-CO-10",
+        "BR-CO-13"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n12-profil-minimum.xml",
+      "kosit": "reject",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n13-profil-basic-wl.xml",
+      "kosit": "reject",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n14-zugferd-1.xml",
+      "kosit": "reject",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n15-xml-abgeschnitten.xml",
+      "kosit": "reject",
+      "errors": [
+        "generic-error"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n16-keine-rechnung.xml",
+      "kosit": "reject",
+      "errors": [],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n18-kleinunternehmer-ohne-verkaeuferkennung.xml",
+      "kosit": "reject",
+      "errors": [
+        "BR-CO-26"
+      ],
+      "warnings": [],
+      "information": []
+    },
+    {
+      "file": "negativ/n17-pdf-ohne-xml.pdf",
+      "kosit": null,
+      "hinweis": "nicht geprüft (keine XML)"
+    }
+  ]
+}

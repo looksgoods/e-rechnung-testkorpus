@@ -112,7 +112,7 @@
       "valid": false,
       "syntax": "cii",
       "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
-      "description": "USt 7 % mit Zahlendreher (21,24 statt 21,42). Kopfsummen passen dazu.",
+      "description": "USt 7 % mit Zahlendreher (12,42 statt 21,42). Kopfsummen passen dazu. Abweichung über 1 EUR, weil BR-CO-17 im offiziellen Schematron 1 EUR Rundungstoleranz hat.",
       "expected": [
         "BR-CO-17"
       ],
