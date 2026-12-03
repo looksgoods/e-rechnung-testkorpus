@@ -41,7 +41,7 @@ Maschinenlesbar steht das alles in [`korpus.json`](korpus.json).
 
 ## Wie die Erwartungen geprüft sind
 
-- `npm test` liest jede Datei mit [`xrechnung-reader`](https://github.com/OWNER/xrechnung-reader) und prüft, dass gültige Dateien keinen Fehler melden und jede fehlerhafte Datei genau den erwarteten Befund auslöst.
+- `npm test` liest jede Datei mit [`xrechnung-reader`](https://github.com/looksgoods/xrechnung-reader) und prüft, dass gültige Dateien keinen Fehler melden und jede fehlerhafte Datei genau den erwarteten Befund auslöst.
 - Die Regelnummern (BR-…) stammen aus EN 16931 und den XRechnung-Geschäftsregeln. **Ein Lauf mit dem offiziellen [KoSIT-Validator](https://github.com/itplr-kosit/validator) steht noch aus.** Bis dahin gelten die Positivbeispiele als plausibel, aber nicht als amtlich validiert.
 - `p08-zugferd-en16931.pdf` ist **nicht PDF/A-3-konform**. Die Datei testet die XML-Extraktion, nicht die PDF-Archivtauglichkeit.
 

@@ -11,6 +11,6 @@
   },
   "devDependencies": {
     "pdf-lib": "1.17.1",
-    "xrechnung-reader": "file:../xrechnung-reader"
+    "xrechnung-reader": "github:looksgoods/xrechnung-reader"
   }
 }
