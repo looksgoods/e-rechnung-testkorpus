@@ -1,0 +1,367 @@
+{
+  "name": "e-rechnung-testkorpus",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "files": [
+    {
+      "file": "positiv/p01-xrechnung-cii-rechnung.xml",
+      "valid": true,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "XRechnung 3.0 CII, zwei Steuersätze (7 % und 19 %), Leitweg-ID.",
+      "expected": [],
+      "xrechnungReader": {
+        "errors": 0
+      }
+    },
+    {
+      "file": "positiv/p02-xrechnung-ubl-rechnung.xml",
+      "valid": true,
+      "syntax": "ubl",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "XRechnung 3.0 UBL, gleiche Rechnung wie p01.",
+      "expected": [],
+      "xrechnungReader": {
+        "errors": 0
+      }
+    },
+    {
+      "file": "positiv/p03-xrechnung-ubl-gutschrift.xml",
+      "valid": true,
+      "syntax": "ubl",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "XRechnung 3.0 UBL CreditNote (381) mit Bezug auf die Vorrechnung.",
+      "expected": [],
+      "xrechnungReader": {
+        "errors": 0
+      }
+    },
+    {
+      "file": "positiv/p04-xrechnung-cii-nachlass-zuschlag.xml",
+      "valid": true,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "XRechnung 3.0 CII mit Nachlass auf Belegebene (7 %) und Versandzuschlag (19 %).",
+      "expected": [],
+      "xrechnungReader": {
+        "errors": 0
+      }
+    },
+    {
+      "file": "positiv/p05-en16931-cii-reverse-charge.xml",
+      "valid": true,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017",
+      "description": "EN 16931 CII, Lieferung an ein Unternehmen in Österreich, Reverse Charge (Kategorie AE).",
+      "expected": [],
+      "xrechnungReader": {
+        "errors": 0
+      }
+    },
+    {
+      "file": "positiv/p06-xrechnung-cii-kleinunternehmer.xml",
+      "valid": true,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "XRechnung 3.0 CII eines Kleinunternehmers (§ 19 UStG, Kategorie E) mit Steuernummer statt USt-IdNr. und Lieferantennummer als Verkäuferkennung (BT-29).",
+      "expected": [],
+      "xrechnungReader": {
+        "errors": 0
+      }
+    },
+    {
+      "file": "positiv/p07-xrechnung-cii-mit-anhang.xml",
+      "valid": true,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "XRechnung 3.0 CII mit eingebettetem Anhang (Lieferschein als CSV).",
+      "expected": [],
+      "xrechnungReader": {
+        "errors": 0
+      }
+    },
+    {
+      "file": "positiv/p08-zugferd-en16931.pdf",
+      "valid": true,
+      "syntax": "pdf",
+      "specification": "urn:cen.eu:en16931:2017",
+      "description": "ZUGFeRD 2 / Factur-X Profil EN 16931: PDF mit eingebetteter factur-x.xml.",
+      "expected": [],
+      "xrechnungReader": {
+        "errors": 0
+      }
+    },
+    {
+      "file": "negativ/n01-summe-positionen-falsch.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "Summe der Positionen im Kopf 10 EUR zu hoch.",
+      "expected": [
+        "BR-CO-10"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-106"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n02-steuerbetrag-zahlendreher.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "USt 7 % mit Zahlendreher (21,24 statt 21,42). Kopfsummen passen dazu.",
+      "expected": [
+        "BR-CO-17"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-117"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n03-bruttobetrag-falsch.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "Gesamtbetrag brutto 1 EUR zu hoch.",
+      "expected": [
+        "BR-CO-15"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-112"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n04-iban-pruefziffer-falsch.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "IBAN mit vertauschten Ziffern. Keine EN-16931-Regel, aber ein teurer Fehler.",
+      "expected": [],
+      "xrechnungReader": {
+        "rules": [
+          "BT-84"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n05-ohne-ust-id-und-steuernummer.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "Regelbesteuerte Positionen, aber weder USt-IdNr. noch Steuernummer des Verkäufers.",
+      "expected": [
+        "BR-S-02"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-31/BT-32"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n06-xrechnung-ohne-leitweg-id.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "XRechnung ohne Käuferreferenz (BT-10).",
+      "expected": [
+        "BR-DE-15"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-10"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n07-ubl-ohne-leitweg-id.xml",
+      "valid": false,
+      "syntax": "ubl",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "Wie n06, in UBL-Syntax.",
+      "expected": [
+        "BR-DE-15"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-10"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n08-leitweg-id-pruefziffer-falsch.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "Leitweg-ID mit falscher Prüfziffer (67 statt 03). Formal gültige Käuferreferenz, die Rechnung erreicht die Behörde aber nicht.",
+      "expected": [],
+      "xrechnungReader": {
+        "rules": [
+          "BT-10"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n09-ohne-lieferdatum.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "Weder Liefer-/Leistungsdatum noch Leistungszeitraum. EN 16931 erlaubt das, § 14 Abs. 4 Nr. 6 UStG verlangt es.",
+      "expected": [
+        "§ 14 Abs. 4 Nr. 6 UStG"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-72"
+        ],
+        "level": "warning"
+      }
+    },
+    {
+      "file": "negativ/n10-reverse-charge-ohne-befreiungsgrund.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017",
+      "description": "Reverse Charge (AE) ohne Befreiungsgrund.",
+      "expected": [
+        "BR-AE-10"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-120"
+        ],
+        "level": "warning"
+      }
+    },
+    {
+      "file": "negativ/n11-ubl-summe-positionen-falsch.xml",
+      "valid": false,
+      "syntax": "ubl",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "Wie n01, in UBL-Syntax.",
+      "expected": [
+        "BR-CO-10"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-106"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n12-profil-minimum.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:factur-x.eu:1p0:minimum",
+      "description": "ZUGFeRD/Factur-X MINIMUM: keine Positionen. In Deutschland keine E-Rechnung (BMF-Schreiben vom 15.10.2024).",
+      "expected": [
+        "BMF 15.10.2024"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-24"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n13-profil-basic-wl.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:factur-x.eu:1p0:basicwl",
+      "description": "ZUGFeRD/Factur-X BASIC WL: keine Positionen. In Deutschland keine E-Rechnung (BMF-Schreiben vom 15.10.2024).",
+      "expected": [
+        "BMF 15.10.2024"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BT-24"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n14-zugferd-1.xml",
+      "valid": false,
+      "syntax": "other",
+      "specification": null,
+      "description": "ZUGFeRD 1.0 (CrossIndustryDocument). Seit 2025 nicht mehr EN-16931-konform.",
+      "expected": [
+        "EN 16931"
+      ],
+      "xrechnungReader": {
+        "code": "ZUGFERD_1"
+      }
+    },
+    {
+      "file": "negativ/n15-xml-abgeschnitten.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "Abgeschnittene Datei (z. B. abgebrochener Download).",
+      "expected": [
+        "XML"
+      ],
+      "xrechnungReader": {
+        "code": "INVALID_XML"
+      }
+    },
+    {
+      "file": "negativ/n16-keine-rechnung.xml",
+      "valid": false,
+      "syntax": "other",
+      "specification": null,
+      "description": "Gültiges XML, aber keine Rechnung (Bestellung).",
+      "expected": [
+        "EN 16931"
+      ],
+      "xrechnungReader": {
+        "code": "UNKNOWN_FORMAT"
+      }
+    },
+    {
+      "file": "negativ/n18-kleinunternehmer-ohne-verkaeuferkennung.xml",
+      "valid": false,
+      "syntax": "cii",
+      "specification": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+      "description": "Kleinunternehmer nur mit Steuernummer: Die Steuernummer (BT-32) erfüllt BR-CO-26 nicht, nötig ist BT-29, BT-30 oder BT-31.",
+      "expected": [
+        "BR-CO-26"
+      ],
+      "xrechnungReader": {
+        "rules": [
+          "BR-CO-26"
+        ],
+        "level": "error"
+      }
+    },
+    {
+      "file": "negativ/n17-pdf-ohne-xml.pdf",
+      "valid": false,
+      "syntax": "pdf",
+      "specification": null,
+      "description": "Normales PDF ohne eingebettete XML: in Deutschland keine E-Rechnung.",
+      "expected": [
+        "§ 14 Abs. 1 UStG"
+      ],
+      "xrechnungReader": {
+        "code": "NO_EMBEDDED_XML"
+      }
+    }
+  ]
+}

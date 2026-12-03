@@ -1,0 +1,16 @@
+{
+  "name": "e-rechnung-testkorpus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Test invoices for XRechnung and ZUGFeRD/Factur-X: valid examples and deliberately broken ones, with expected rule violations.",
+  "license": "CC-BY-4.0",
+  "homepage": "https://looksgoods.de/e-rechnung-viewer/",
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "pdf-lib": "1.17.1",
+    "xrechnung-reader": "file:../xrechnung-reader"
+  }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- e-rechnung-testkorpus (looksgoods.de): gültiges XML, aber eine Bestellung statt einer Rechnung. CC BY 4.0 -->
+<Order xmlns="urn:oasis:names:specification:ubl:schema:xsd:Order-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:ID>BE-4711</cbc:ID>
+  <cbc:IssueDate>2026-10-20</cbc:IssueDate>
+</Order>
